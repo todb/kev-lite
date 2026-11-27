@@ -291,7 +291,13 @@
                             .replace(/[\s;]+$/, "");
                     });
 
-                    container.innerHTML += `<h2 data-total-count="${data.count}">Catalog Version: ${data.catalogVersion}<br>Total KEV count: <b>${data.count}</b><p id="shownRowsCount"></p></h2>
+                    const now = new Date();
+                    const currentYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+                    const thisMonthCount = data.vulnerabilities.filter(
+                        (v) => v.dateAdded.startsWith(currentYearMonth)
+                    ).length;
+
+                    container.innerHTML += `<h2 data-total-count="${data.count}">Catalog Version: ${data.catalogVersion}<br>Total KEV count: <b>${data.count}</b> (This month: ${thisMonthCount})<p id="shownRowsCount"></p></h2>
                             <button class="btn btn-primary mb-3" id="expandAllBtn">Expand All Rows</button>
                             <button class="btn btn-primary mb-3" id="collapseAllBtn">Collapse All Rows</button>
                             <button class="btn btn-primary mb-3" id="darkModeToggle">Toggle Dark Mode</button>
